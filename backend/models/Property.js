@@ -14,7 +14,8 @@ const propertySchema = new mongoose.Schema(
     description: { type: String, default: "" },
     images: { type: [String], default: [] }, // Cloudinary URLs
     agent: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-    status: { type: String, enum: ["pending", "approved", "rejected"], default: "pending" },
+    // Listings go live immediately (owner's decision, 2026-11-29).
+    status: { type: String, enum: ["pending", "approved", "rejected"], default: "approved" },
   },
   { timestamps: true }
 );
