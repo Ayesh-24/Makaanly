@@ -34,6 +34,7 @@ export const SAMPLE_PROPERTIES = [
     agentPhone: "923348470113",
     verified: true,
     sample: true,
+    images: ["/samples/sample-1.jpg"],
     gradient: "linear-gradient(150deg,#bbd8c2,#5b8f6e)",
   },
   {
@@ -53,6 +54,7 @@ export const SAMPLE_PROPERTIES = [
     agentPhone: "923348470113",
     verified: true,
     sample: true,
+    images: ["/samples/sample-2.jpg"],
     gradient: "linear-gradient(150deg,#f3d9ae,#c98f3d)",
   },
   {
@@ -72,6 +74,7 @@ export const SAMPLE_PROPERTIES = [
     agentPhone: "923348470113",
     verified: true,
     sample: true,
+    images: ["/samples/sample-3.jpg"],
     gradient: "linear-gradient(150deg,#a8d3de,#3d7f96)",
   },
   {
@@ -91,6 +94,7 @@ export const SAMPLE_PROPERTIES = [
     agentPhone: "923348470113",
     verified: true,
     sample: true,
+    images: ["/samples/sample-4.jpg"],
     gradient: "linear-gradient(150deg,#c2d8bb,#6e9f5b)",
   },
   {
@@ -110,6 +114,7 @@ export const SAMPLE_PROPERTIES = [
     agentPhone: "923348470113",
     verified: true,
     sample: true,
+    images: ["/samples/sample-5.jpg"],
     gradient: "linear-gradient(150deg,#d3c2e8,#7c5ba8)",
   },
   {
@@ -129,6 +134,7 @@ export const SAMPLE_PROPERTIES = [
     agentPhone: "923348470113",
     verified: true,
     sample: true,
+    images: ["/samples/sample-6.jpg"],
     gradient: "linear-gradient(150deg,#e8d9ae,#a8893d)",
   },
 ];
