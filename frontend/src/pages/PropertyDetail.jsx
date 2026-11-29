@@ -12,6 +12,7 @@ export default function PropertyDetail({ lang }) {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
+  const [imgIdx, setImgIdx] = useState(0);
 
   useEffect(() => {
     if (String(id).startsWith("sample-")) return;
@@ -60,23 +61,41 @@ export default function PropertyDetail({ lang }) {
       </Link>
 
       <div
-        className="relative mt-4 flex h-56 items-center justify-center rounded-2xl"
+        className="relative mt-4 flex h-56 items-center justify-center overflow-hidden rounded-2xl"
         style={{ background: p.gradient || "linear-gradient(150deg,#bbd8c2,#5b8f6e)" }}
       >
-        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold text-white ${p.purpose === "rent" ? "bg-brand-800" : "bg-sand-600"}`}>
+        {p.images && p.images.length > 0 && (
+          <img src={p.images[imgIdx]} alt={p.title} className="absolute inset-0 h-full w-full object-cover" />
+        )}
+        <span className={`absolute left-3 top-3 z-10 rounded-full px-3 py-1 text-[11px] font-bold text-white ${p.purpose === "rent" ? "bg-brand-800" : "bg-sand-600"}`}>
           {p.purpose === "rent" ? t(lang, "forRent").toUpperCase() : t(lang, "forSale").toUpperCase()}
         </span>
         {p.verified && (
-          <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-brand-800">
+          <span className="absolute right-3 top-3 z-10 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-brand-800">
             ✓ {t(lang, "verifiedAgent")}
           </span>
         )}
-        <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.92)" strokeWidth="1.4">
-          <path d="M3 11 12 3l9 8" />
-          <path d="M5 10v10h14V10" />
-          <path d="M10 20v-6h4v6" />
-        </svg>
+        {(!p.images || p.images.length === 0) && (
+          <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.92)" strokeWidth="1.4">
+            <path d="M3 11 12 3l9 8" />
+            <path d="M5 10v10h14V10" />
+            <path d="M10 20v-6h4v6" />
+          </svg>
+        )}
       </div>
+      {p.images && p.images.length > 1 && (
+        <div className="mt-2 flex gap-2">
+          {p.images.map((src, i) => (
+            <button
+              key={i}
+              onClick={() => setImgIdx(i)}
+              className={`h-14 w-20 overflow-hidden rounded-lg border-2 ${i === imgIdx ? "border-brand-700" : "border-transparent"}`}
+            >
+              <img src={src} alt="" className="h-full w-full object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="mt-5 flex flex-wrap items-start justify-between gap-3">
         <div>

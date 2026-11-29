@@ -32,6 +32,7 @@ export default function AddProperty({ lang }) {
   });
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
+  const [images, setImages] = useState([]);
 
   if (!agent) {
     return (
@@ -52,6 +53,28 @@ export default function AddProperty({ lang }) {
     set("description", generateDescription(form));
   }
 
+  // Read phone photos, shrink them (max 1000px, JPEG) so uploads stay small.
+  function onPhotos(e) {
+    const files = [...e.target.files].slice(0, 5 - images.length);
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 1000 / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          setImages((prev) => [...prev, canvas.toDataURL("image/jpeg", 0.78)].slice(0, 5));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = "";
+  }
+
   async function submit(e) {
     e.preventDefault();
     setError("");
@@ -66,6 +89,7 @@ export default function AddProperty({ lang }) {
       baths: Number(form.baths) || 0,
       location: form.location.includes("Pakpattan") ? form.location : `${form.location}, Pakpattan`,
       description: form.description || generateDescription(form),
+      images,
     });
     if (res.error) {
       setError(
@@ -160,6 +184,29 @@ export default function AddProperty({ lang }) {
             </button>
           </div>
           <textarea value={form.description} onChange={(e) => set("description", e.target.value)} rows={4} className={inputCls} />
+        </div>
+        <div>
+          <label className={labelCls}>{t(lang, "addPhotos")}</label>
+          <label className="flex cursor-pointer items-center justify-center rounded-lg border border-dashed border-sand-300 bg-sand-50 px-3 py-4 text-sm font-semibold text-brand-800">
+            📷 {t(lang, "addPhotosHint")}
+            <input type="file" accept="image/*" multiple onChange={onPhotos} className="hidden" />
+          </label>
+          {images.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {images.map((src, i) => (
+                <div key={i} className="relative h-16 w-20 overflow-hidden rounded-lg">
+                  <img src={src} alt="" className="h-full w-full object-cover" />
+                  <button
+                    type="button"
+                    onClick={() => setImages(images.filter((_, j) => j !== i))}
+                    className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/60 text-[11px] font-bold text-white"
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
         <button className="w-full rounded-lg bg-brand-800 py-2.5 text-sm font-bold text-white">{t(lang, "submitProperty")}</button>
       </form>

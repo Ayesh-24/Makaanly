@@ -78,6 +78,7 @@ export function mapProperty(p) {
     baths: p.baths || 0,
     location: p.location,
     description: p.description || "",
+    images: p.images || [],
     agentName: (p.agent && p.agent.name) || "Agent",
     agentPhone: waPhone(p.agent && p.agent.phone),
     verified: !!(p.agent && p.agent.verified),
@@ -162,6 +163,7 @@ export async function addProperty(property) {
         baths: property.baths,
         location: property.location,
         description: property.description,
+        images: property.images || [],
       }),
     });
     if (!ok) return { error: data.message || "failed" };

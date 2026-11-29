@@ -36,16 +36,19 @@ export default function PropertyCard({ p, lang }) {
   )}`;
   return (
     <div className="overflow-hidden rounded-2xl border border-sand-200 bg-white">
-      <Link to={`/properties/${p.id}`} className="relative flex h-32 items-center justify-center" style={{ background: p.gradient || "linear-gradient(150deg,#bbd8c2,#5b8f6e)" }}>
-        <span className={`absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-[10.5px] font-bold text-white ${p.purpose === "rent" ? "bg-brand-800" : "bg-sand-600"}`}>
+      <Link to={`/properties/${p.id}`} className="relative flex h-32 items-center justify-center overflow-hidden" style={{ background: p.gradient || "linear-gradient(150deg,#bbd8c2,#5b8f6e)" }}>
+        {p.images && p.images.length > 0 && (
+          <img src={p.images[0]} alt={p.title} className="absolute inset-0 h-full w-full object-cover" />
+        )}
+        <span className={`absolute left-2.5 top-2.5 z-10 rounded-full px-2.5 py-1 text-[10.5px] font-bold text-white ${p.purpose === "rent" ? "bg-brand-800" : "bg-sand-600"}`}>
           {p.purpose === "rent" ? t(lang, "forRent").toUpperCase() : t(lang, "forSale").toUpperCase()}
         </span>
         {p.verified && (
-          <span className="absolute right-2.5 top-2.5 rounded-full bg-white/95 px-2 py-1 text-[10px] font-bold text-brand-800">
+          <span className="absolute right-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2 py-1 text-[10px] font-bold text-brand-800">
             ✓ {t(lang, "verifiedAgent")}
           </span>
         )}
-        {CATEGORY_ICONS[p.category] || CATEGORY_ICONS.house}
+        {(!p.images || p.images.length === 0) && (CATEGORY_ICONS[p.category] || CATEGORY_ICONS.house)}
       </Link>
       <div className="p-4">
         <div className="text-base font-extrabold text-brand-900">{formatPrice(p.price, p.purpose)}</div>
