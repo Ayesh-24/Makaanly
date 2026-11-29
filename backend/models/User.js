@@ -9,8 +9,8 @@ const userSchema = new mongoose.Schema(
     agency: { type: String, default: "" },
     password: { type: String, required: true, minlength: 6 },
     role: { type: String, enum: ["agent", "admin"], default: "agent" },
-    // Only verified agents' listings go live (verified by the Makaanly admin).
-    verified: { type: Boolean, default: false },
+    // New agents are verified automatically (owner's decision, 2026-11-29).
+    verified: { type: Boolean, default: true },
   },
   { timestamps: true }
 );
