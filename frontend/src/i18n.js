@@ -62,7 +62,7 @@ export const STRINGS = {
     password: "Password",
     agency: "Agency name (optional)",
     registerNote:
-      "Agents are verified by the Makaanly team before their listings go live.",
+      "Agents are verified automatically — you can list properties right away.",
     onlyVerified:
       "Only verified agents can list properties. Your account is waiting for verification by the Makaanly team.",
     serverError: "Something went wrong. Please try again.",
@@ -153,7 +153,7 @@ export const STRINGS = {
     password: "پاس ورڈ",
     agency: "ایجنسی کا نام (اختیاری)",
     registerNote:
-      "ایجنٹس کی تصدیق مکانلی ٹیم کرتی ہے، اس کے بعد لسٹنگز لائیو ہوتی ہیں۔",
+      "ایجنٹس خودکار طور پر تصدیق شدہ ہوتے ہیں — آپ فوراً پراپرٹی شامل کر سکتے ہیں۔",
     onlyVerified:
       "صرف تصدیق شدہ ایجنٹس پراپرٹی شامل کر سکتے ہیں۔ آپ کے اکاؤنٹ کی تصدیق مکانلی ٹیم کی طرف سے باقی ہے۔",
     serverError: "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
