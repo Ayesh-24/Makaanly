@@ -16,11 +16,15 @@ export default function Register({ lang }) {
     setForm((f) => ({ ...f, [key]: value }));
   }
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
-    const res = registerAgent(form);
+    const res = await registerAgent(form);
     if (res.error === "exists") {
       setError(t(lang, "accountExists"));
+      return;
+    }
+    if (res.error) {
+      setError(t(lang, "serverError"));
       return;
     }
     navigate("/add-property");

@@ -13,11 +13,11 @@ export default function Login({ lang }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
-    const res = loginAgent(email, password);
+    const res = await loginAgent(email, password);
     if (res.error) {
-      setError(t(lang, "invalidLogin"));
+      setError(t(lang, res.error === "failed" ? "serverError" : "invalidLogin"));
       return;
     }
     navigate("/add-property");

@@ -31,6 +31,7 @@ export default function AddProperty({ lang }) {
     description: "",
   });
   const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
 
   if (!agent) {
     return (
@@ -51,9 +52,10 @@ export default function AddProperty({ lang }) {
     set("description", generateDescription(form));
   }
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
-    addProperty({
+    setError("");
+    const res = await addProperty({
       title: form.title,
       category: form.category,
       purpose: form.purpose,
@@ -64,12 +66,13 @@ export default function AddProperty({ lang }) {
       baths: Number(form.baths) || 0,
       location: form.location.includes("Pakpattan") ? form.location : `${form.location}, Pakpattan`,
       description: form.description || generateDescription(form),
-      agentName: agent.name,
-      agentPhone: (form.phone || "923348470113").replace(/[^0-9]/g, ""),
-      verified: false,
-      sample: false,
-      gradient: GRADIENTS[form.category],
     });
+    if (res.error) {
+      setError(
+        String(res.error).includes("verified") ? t(lang, "onlyVerified") : t(lang, "serverError")
+      );
+      return;
+    }
     setDone(true);
   }
 
@@ -92,6 +95,9 @@ export default function AddProperty({ lang }) {
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
       <h1 className="text-2xl font-extrabold text-brand-900">{t(lang, "addProperty")}</h1>
+      {error && (
+        <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
+      )}
       <form onSubmit={submit} className="mt-6 space-y-4 rounded-2xl border border-sand-200 bg-white p-6">
         <div>
           <label className={labelCls}>{t(lang, "title")}</label>

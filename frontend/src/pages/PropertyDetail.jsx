@@ -1,16 +1,33 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { t } from "../i18n";
 import { SAMPLE_PROPERTIES, formatPrice } from "../data/properties";
-import { agentProperties, sendEnquiry } from "../store";
+import { fetchProperty, sendEnquiry } from "../store";
 
 export default function PropertyDetail({ lang }) {
   const { id } = useParams();
-  const p = [...agentProperties(), ...SAMPLE_PROPERTIES].find((x) => x.id === id);
+  const [p, setP] = useState(() => SAMPLE_PROPERTIES.find((x) => x.id === id) || null);
+  const [loading, setLoading] = useState(!String(id).startsWith("sample-"));
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    if (String(id).startsWith("sample-")) return;
+    fetchProperty(id).then((prop) => {
+      setP(prop);
+      setLoading(false);
+    });
+  }, [id]);
+
+  if (loading) {
+    return (
+      <main className="mx-auto max-w-3xl px-4 py-12 text-center">
+        <p className="text-sm text-[#7c8a7e]">{t(lang, "loading")}</p>
+      </main>
+    );
+  }
 
   if (!p) {
     return (
@@ -27,9 +44,9 @@ export default function PropertyDetail({ lang }) {
     `Assalam o Alaikum, I am interested in your property on Makaanly: ${p.title} (${formatPrice(p.price, p.purpose)})`
   )}`;
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
-    sendEnquiry({ propertyId: p.id, propertyTitle: p.title, agentPhone: p.agentPhone, name, phone, message });
+    await sendEnquiry({ propertyId: p.id, propertyTitle: p.title, agentPhone: p.agentPhone, name, phone, message });
     setSent(true);
   }
 

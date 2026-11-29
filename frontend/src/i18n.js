@@ -62,7 +62,11 @@ export const STRINGS = {
     password: "Password",
     agency: "Agency name (optional)",
     registerNote:
-      "Agents are verified by the Makaanly team before their listings go live. Demo accounts are stored in this browser only.",
+      "Agents are verified by the Makaanly team before their listings go live.",
+    onlyVerified:
+      "Only verified agents can list properties. Your account is waiting for verification by the Makaanly team.",
+    serverError: "Something went wrong. Please try again.",
+    loading: "Loading…",
     title: "Property title",
     price: "Price (Rs.)",
     area: "Area",
@@ -72,7 +76,7 @@ export const STRINGS = {
     address: "Area / Mohalla in Pakpattan",
     generateDesc: "✦ Generate description with AI",
     submitProperty: "Publish Property",
-    propertyAdded: "Property published! It now appears in the listings.",
+    propertyAdded: "Property submitted! It will appear in the listings after approval.",
     loginRequired: "Please login as an agent to add a property.",
     invalidLogin: "Email or password is incorrect.",
     accountExists: "An account with this email already exists. Please login.",
@@ -147,7 +151,11 @@ export const STRINGS = {
     password: "پاس ورڈ",
     agency: "ایجنسی کا نام (اختیاری)",
     registerNote:
-      "ایجنٹس کی تصدیق مکانلی ٹیم کرتی ہے، اس کے بعد لسٹنگز لائیو ہوتی ہیں۔ ڈیمو اکاؤنٹس صرف اس براؤزر میں محفوظ ہوتے ہیں۔",
+      "ایجنٹس کی تصدیق مکانلی ٹیم کرتی ہے، اس کے بعد لسٹنگز لائیو ہوتی ہیں۔",
+    onlyVerified:
+      "صرف تصدیق شدہ ایجنٹس پراپرٹی شامل کر سکتے ہیں۔ آپ کے اکاؤنٹ کی تصدیق مکانلی ٹیم کی طرف سے باقی ہے۔",
+    serverError: "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
+    loading: "لوڈ ہو رہا ہے…",
     title: "پراپرٹی کا عنوان",
     price: "قیمت (روپے)",
     area: "رقبہ",
@@ -157,7 +165,7 @@ export const STRINGS = {
     address: "علاقہ / محلہ، پاکپتن",
     generateDesc: "✦ AI سے تفصیل بنائیں",
     submitProperty: "پراپرٹی شائع کریں",
-    propertyAdded: "پراپرٹی شائع ہو گئی! اب یہ لسٹنگز میں نظر آئے گی۔",
+    propertyAdded: "پراپرٹی جمع ہو گئی! منظوری کے بعد لسٹنگز میں نظر آئے گی۔",
     loginRequired: "پراپرٹی شامل کرنے کے لیے ایجنٹ لاگ ان کریں۔",
     invalidLogin: "ای میل یا پاس ورڈ غلط ہے۔",
     accountExists: "اس ای میل سے اکاؤنٹ پہلے سے موجود ہے۔ لاگ ان کریں۔",

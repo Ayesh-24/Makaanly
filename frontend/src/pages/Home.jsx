@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { t } from "../i18n";
 import { SAMPLE_PROPERTIES, CATEGORIES } from "../data/properties";
-import { agentProperties } from "../store";
+import { fetchProperties } from "../store";
 import PropertyCard from "../components/PropertyCard";
 
 const CAT_STYLE = {
@@ -42,7 +42,11 @@ export default function Home({ lang }) {
   const navigate = useNavigate();
   const [category, setCategory] = useState("house");
   const [purpose, setPurpose] = useState("sale");
-  const featured = [...agentProperties(), ...SAMPLE_PROPERTIES].slice(0, 6);
+  const [apiProps, setApiProps] = useState([]);
+  useEffect(() => {
+    fetchProperties().then(setApiProps);
+  }, []);
+  const featured = [...apiProps, ...SAMPLE_PROPERTIES].slice(0, 6);
 
   function search() {
     navigate(`/properties?category=${category}&purpose=${purpose}`);

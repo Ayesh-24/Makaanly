@@ -1,8 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { t } from "../i18n";
 import { SAMPLE_PROPERTIES, CATEGORIES } from "../data/properties";
-import { agentProperties } from "../store";
+import { fetchProperties } from "../store";
 import PropertyCard from "../components/PropertyCard";
 
 export default function Properties({ lang }) {
@@ -12,7 +12,11 @@ export default function Properties({ lang }) {
   const [maxPrice, setMaxPrice] = useState("");
   const [query, setQuery] = useState("");
 
-  const all = useMemo(() => [...agentProperties(), ...SAMPLE_PROPERTIES], []);
+  const [apiProps, setApiProps] = useState([]);
+  useEffect(() => {
+    fetchProperties().then(setApiProps);
+  }, []);
+  const all = [...apiProps, ...SAMPLE_PROPERTIES];
   const filtered = all.filter((p) => {
     if (category !== "all" && p.category !== category) return false;
     if (purpose !== "all" && p.purpose !== purpose) return false;

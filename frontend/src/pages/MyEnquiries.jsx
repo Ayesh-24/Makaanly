@@ -1,10 +1,19 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { t } from "../i18n";
-import { allEnquiries, currentAgent } from "../store";
+import { allEnquiries, currentAgent, fetchMyEnquiries } from "../store";
 
 export default function MyEnquiries({ lang }) {
   const agent = currentAgent();
-  const enquiries = allEnquiries();
+  const [enquiries, setEnquiries] = useState(() => allEnquiries());
+
+  useEffect(() => {
+    if (!agent) return;
+    fetchMyEnquiries().then((list) => {
+      if (list) setEnquiries([...list, ...allEnquiries()]);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (!agent) {
     return (
