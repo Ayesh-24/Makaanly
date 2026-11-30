@@ -23,6 +23,7 @@ export default function Properties({ lang }) {
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [maxPrice, setMaxPrice] = useState("");
   const [sort, setSort] = useState("recommended");
+  const [showFilters, setShowFilters] = useState(false);
 
   const [apiProps, setApiProps] = useState([]);
   useEffect(() => {
@@ -159,7 +160,7 @@ export default function Properties({ lang }) {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[230px_1fr]">
         {/* Sidebar filters */}
-        <aside>
+        <aside className={showFilters ? "" : "hidden lg:block"}>
           <div className="flex items-baseline justify-between">
             <h2 className="font-display text-[17px] font-bold tracking-tight text-brand-900">{t(lang, "refineSearch")}</h2>
             <button onClick={clearAll} className="text-[12px] font-semibold text-sand-600 hover:text-sand-700">
@@ -219,8 +220,22 @@ export default function Properties({ lang }) {
         {/* Results */}
         <section>
           <div className="flex items-center justify-between">
-            <span className="text-[13px] text-[#6c776f]">
-              {filtered.length} {t(lang, "results")}
+            <span className="flex items-center gap-3">
+              <span className="text-[13px] text-[#6c776f]">
+                {filtered.length} {t(lang, "results")}
+              </span>
+              <button
+                onClick={() => setShowFilters((v) => !v)}
+                className="flex items-center gap-1.5 rounded-lg bg-[#e9f4e9] px-3 py-1.5 text-[12px] font-bold text-brand-800 lg:hidden"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M20 18h0" />
+                  <circle cx="16" cy="6" r="2" />
+                  <circle cx="10" cy="12" r="2" />
+                  <circle cx="18" cy="18" r="2" />
+                </svg>
+                {t(lang, "filters")}
+              </button>
             </span>
             <label className="flex items-center gap-1.5 text-[13px] text-[#6c776f]">
               {t(lang, "sortBy")}:

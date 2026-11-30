@@ -90,57 +90,71 @@ export default function Home({ lang }) {
 
   return (
     <main>
-      {/* Hero */}
-      <section className="relative mx-auto max-w-6xl overflow-hidden px-4 pb-8 pt-10 sm:pt-14">
+      {/* Hero — deep green, per app design */}
+      <section className="relative overflow-hidden bg-brand-900 pb-24 pt-10 text-white sm:pt-14">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-24 top-16 h-64 w-64 rounded-full bg-brand-100 opacity-70 sm:right-8"
+          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full opacity-60"
+          style={{ background: "radial-gradient(circle, rgba(35,139,90,.55) 0%, rgba(35,139,90,0) 70%)" }}
         />
-        <div className="relative max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.13em] text-brand-800">
-            <span className="h-[7px] w-[7px] rounded-full bg-sand-600" />
-            {t(lang, "heroBadge")}
-          </span>
-          <h1 className="mt-5 font-display text-[44px] font-extrabold leading-[1.02] tracking-tight text-brand-900 sm:text-6xl">
-            {t(lang, "heroTitleA")}{" "}
-            <span className="text-sand-600">{t(lang, "heroTitleB")}</span>
-          </h1>
-          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#6c776f]">{t(lang, "heroSub")}</p>
+        <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5 font-mono text-[10px] font-medium tracking-[0.13em] text-white/90">
+              <span className="h-[7px] w-[7px] rounded-full bg-sand-600" />
+              {t(lang, "heroBadge")}
+            </span>
+            <h1 className="mt-5 font-display text-[46px] font-extrabold leading-[1.0] tracking-tight sm:text-6xl">
+              {t(lang, "heroTitleA")}
+              <br />
+              <span className="text-sand-400">{t(lang, "heroTitleB")}</span>
+            </h1>
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/75">{t(lang, "heroSub")}</p>
 
-          <div className="mt-6 flex items-center gap-3">
-            <div className="flex pl-1.5">
-              {[
-                ["AS", "#c8dccb"],
-                ["PK", "#f1c787"],
-                ["CL", "#a4c8c6"],
-              ].map(([ini, bg]) => (
-                <span
-                  key={ini}
-                  className="-ml-1.5 grid h-8 w-8 place-items-center rounded-full border-2 border-sand-50 text-[8px] font-bold text-brand-800"
-                  style={{ background: bg }}
-                >
-                  {ini}
-                </span>
-              ))}
+            <div className="mt-6 flex items-center gap-3">
+              <div className="flex pl-1.5">
+                {[
+                  ["AS", "#c8dccb"],
+                  ["PK", "#f1c787"],
+                  ["CL", "#a4c8c6"],
+                ].map(([ini, bg]) => (
+                  <span
+                    key={ini}
+                    className="-ml-1.5 grid h-8 w-8 place-items-center rounded-full border-2 border-brand-900 text-[8px] font-bold text-brand-800"
+                    style={{ background: bg }}
+                  >
+                    {ini}
+                  </span>
+                ))}
+              </div>
+              <div className="text-xs leading-snug">
+                <b className="block text-[13px] font-bold text-white">{t(lang, "listingsCount")}</b>
+                <span className="text-white/65">{t(lang, "checkedByAgents")}</span>
+              </div>
             </div>
-            <div className="text-xs leading-snug">
-              <b className="block text-[13px] font-bold text-brand-800">{t(lang, "listingsCount")}</b>
-              <span className="text-[#6c776f]">{t(lang, "checkedByAgents")}</span>
-            </div>
+          </div>
+
+          {/* Verse card */}
+          <div className="rounded-2xl border border-white/20 bg-white/5 p-5 backdrop-blur-sm">
+            <span className="font-mono text-[10px] font-medium tracking-[0.13em] text-[#f2bd5a]">{t(lang, "verseEyebrow")}</span>
+            <p dir="rtl" className="mt-3 text-right font-serif text-[22px] leading-relaxed text-white">
+              {t(lang, "verseArabic")}
+            </p>
+            <p className="mt-2 text-[13px] italic leading-relaxed text-white/75">“{t(lang, "verseTranslation")}”</p>
+            <p className="mt-2 font-mono text-[11px] font-medium tracking-[0.08em] text-[#f2bd5a]">{t(lang, "verseRef")}</p>
           </div>
         </div>
       </section>
 
-      {/* Search card */}
-      <section className="mx-auto max-w-6xl px-3 sm:px-4">
+      {/* Search card — overlaps hero */}
+      <section className="relative z-10 mx-auto -mt-16 max-w-6xl px-3 sm:px-4">
         <div className="rounded-3xl border border-sand-200 bg-white p-4 shadow-soft sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-[10px] font-semibold tracking-[0.13em] text-[#73827a]">
-                {t(lang, "startSearch")}
+              <span className="font-mono text-[10px] font-medium tracking-[0.13em] text-[#73827a]">
+                {t(lang, "yourNextMove")}
               </span>
               <h2 className="mt-1 font-display text-[20px] font-bold tracking-tight text-brand-900 sm:text-[22px]">
-                {t(lang, "whatLookingFor")}
+                {t(lang, "findFeelsRight")}
               </h2>
             </div>
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-100 text-brand-800">
