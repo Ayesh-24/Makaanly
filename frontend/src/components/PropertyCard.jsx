@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { t } from "../i18n";
 import { formatPrice } from "../data/properties";
+import { isFavorite, toggleFavorite } from "../store";
 
 const CATEGORY_ICONS = {
   house: (
@@ -30,44 +32,80 @@ const CATEGORY_ICONS = {
   ),
 };
 
+const CATEGORY_LABEL = { house: "houses", plot: "plots", shop: "shops", office: "offices" };
+
 export default function PropertyCard({ p, lang }) {
-  const wa = `https://wa.me/${p.agentPhone}?text=${encodeURIComponent(
-    `Assalam o Alaikum, I am interested in your property on Makaanly: ${p.title} (${formatPrice(p.price, p.purpose)})`
-  )}`;
+  const [fav, setFav] = useState(() => isFavorite(p.id));
+
+  function onFav(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    setFav(toggleFavorite(p.id));
+  }
+
+  const specBits = [];
+  if (p.beds > 0) specBits.push(`${p.beds} ${t(lang, "beds").toLowerCase()}`);
+  if (p.baths > 0) specBits.push(`${p.baths} ${t(lang, "baths").toLowerCase()}`);
+  specBits.push(`${p.area} ${p.areaUnit.toLowerCase()}`);
+
   return (
-    <div className="overflow-hidden rounded-2xl border border-sand-200 bg-white">
-      <Link to={`/properties/${p.id}`} className="relative flex h-32 items-center justify-center overflow-hidden" style={{ background: p.gradient || "linear-gradient(150deg,#bbd8c2,#5b8f6e)" }}>
-        {p.images && p.images.length > 0 && (
-          <img src={p.images[0]} alt={p.title} className="absolute inset-0 h-full w-full object-cover" />
-        )}
-        <span className={`absolute left-2.5 top-2.5 z-10 rounded-full px-2.5 py-1 text-[10.5px] font-bold text-white ${p.purpose === "rent" ? "bg-brand-800" : "bg-sand-600"}`}>
-          {p.purpose === "rent" ? t(lang, "forRent").toUpperCase() : t(lang, "forSale").toUpperCase()}
-        </span>
-        {p.verified && (
-          <span className="absolute right-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2 py-1 text-[10px] font-bold text-brand-800">
-            ✓ {t(lang, "verifiedAgent")}
-          </span>
-        )}
-        {(!p.images || p.images.length === 0) && (CATEGORY_ICONS[p.category] || CATEGORY_ICONS.house)}
-      </Link>
+    <div className="overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-card transition duration-200 hover:-translate-y-1 hover:shadow-lift">
+      <div className="relative">
+        <Link
+          to={`/properties/${p.id}`}
+          className="relative flex h-44 items-center justify-center overflow-hidden"
+          style={{ background: p.gradient || "linear-gradient(150deg,#dce9dc,#a9c6ad)" }}
+        >
+          {p.images && p.images.length > 0 && (
+            <img src={p.images[0]} alt={p.title} className="absolute inset-0 h-full w-full object-cover" />
+          )}
+          {p.verified && (
+            <span className="absolute left-3 top-3 z-10 flex items-center gap-1 rounded-full bg-[#eef7ee]/95 px-2.5 py-1 text-[10px] font-bold text-brand-800">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                <path d="M12 3 5 5.5v5c0 4.6 3 7.9 7 9.5 4-1.6 7-4.9 7-9.5v-5Z" />
+                <path d="m9 11.5 2 2 4-4.5" />
+              </svg>
+              {t(lang, "verifiedListing")}
+            </span>
+          )}
+          {(!p.images || p.images.length === 0) && (CATEGORY_ICONS[p.category] || CATEGORY_ICONS.house)}
+        </Link>
+        <button
+          onClick={onFav}
+          aria-label="Save property"
+          className={`absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full shadow-card transition ${
+            fav ? "bg-[#fff1ec] text-[#d65f47]" : "bg-white text-[#7d8b82] hover:text-[#d65f47]"
+          }`}
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill={fav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+            <path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z" />
+          </svg>
+        </button>
+      </div>
+
       <div className="p-4">
-        <div className="text-base font-extrabold text-brand-900">{formatPrice(p.price, p.purpose)}</div>
-        <Link to={`/properties/${p.id}`} className="mt-0.5 block text-sm font-semibold hover:text-brand-800">
+        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.13em] text-[#8b978e]">
+          {t(lang, CATEGORY_LABEL[p.category] || "houses")}
+        </span>
+        <Link
+          to={`/properties/${p.id}`}
+          className="mt-1 block font-display text-[17px] font-bold leading-snug tracking-tight text-brand-900 hover:text-brand-700"
+        >
           {p.title}
         </Link>
-        <div className="text-xs text-[#7c8a7e]">📍 {p.location}</div>
-        <div className="mt-2.5 flex gap-3.5 border-t border-sand-100 pt-2.5 text-[11.5px] text-[#5b6b60]">
-          {p.beds > 0 && <span>🛏 {p.beds} {t(lang, "beds")}</span>}
-          {p.baths > 0 && <span>🛁 {p.baths} {t(lang, "baths")}</span>}
-          <span>📐 {p.area} {p.areaUnit}</span>
+        <div className="mt-1 flex items-center gap-1 text-xs text-[#76837b]">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e58a0a" strokeWidth="2.2">
+            <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" />
+            <circle cx="12" cy="10" r="2.6" />
+          </svg>
+          {p.location}
         </div>
-        <div className="mt-3 flex gap-2">
-          <a href={wa} target="_blank" rel="noreferrer" className="flex-1 rounded-lg bg-[#22c55e] py-2 text-center text-[12.5px] font-bold text-white">
-            {t(lang, "whatsapp")}
-          </a>
-          <a href={`tel:+${p.agentPhone}`} className="flex-1 rounded-lg border border-brand-200 bg-white py-2 text-center text-[12.5px] font-bold text-brand-800">
-            {t(lang, "call")}
-          </a>
+
+        <div className="mt-3 flex items-end justify-between gap-2">
+          <div className="font-display text-[16px] font-extrabold leading-none text-brand-800">
+            {formatPrice(p.price, p.purpose)}
+          </div>
+          <div className="text-[11px] text-[#929c95]">{specBits.join(" · ")}</div>
         </div>
         {p.sample && <div className="mt-2 text-[10.5px] text-[#9a8f6d]">{t(lang, "sampleNote")}</div>}
       </div>

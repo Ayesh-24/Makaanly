@@ -142,10 +142,11 @@ export const SAMPLE_PROPERTIES = [
 export function formatPrice(price, purpose) {
   const n = Number(price) || 0;
   let text;
-  if (n >= 10000000) text = `Rs. ${(n / 10000000).toFixed(2).replace(/\.00$/, "")} Crore`;
-  else if (n >= 100000) text = `Rs. ${(n / 100000).toFixed(2).replace(/\.00$/, "")} Lakh`;
-  else text = `Rs. ${n.toLocaleString("en-PK")}`;
-  return purpose === "rent" ? `${text}/mo` : text;
+  if (n >= 10000000) text = `PKR ${(n / 10000000).toFixed(2).replace(/\.00$/, "")} Cr`;
+  else if (n >= 100000) text = `PKR ${(n / 100000).toFixed(1).replace(/\.0$/, "")} Lac`;
+  else if (n >= 1000) text = `PKR ${Math.round(n / 1000)}k`;
+  else text = `PKR ${n.toLocaleString("en-PK")}`;
+  return purpose === "rent" ? `${text} / month` : text;
 }
 
 // Tiny demo "AI" description writer (template based).

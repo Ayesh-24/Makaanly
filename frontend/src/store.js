@@ -7,6 +7,7 @@ const KEYS = {
   session: "makaanly-session",
   token: "makaanly-token",
   enquiries: "makaanly-enquiries",
+  favorites: "makaanly-favorites",
 };
 
 const GRADIENTS = {
@@ -218,4 +219,21 @@ export async function fetchMyEnquiries() {
   } catch {
     return null;
   }
+}
+
+// --- Favorites (saved properties, kept on this device) ---
+export function favoriteIds() {
+  const list = read(KEYS.favorites, []);
+  return Array.isArray(list) ? list : [];
+}
+
+export function isFavorite(id) {
+  return favoriteIds().includes(id);
+}
+
+export function toggleFavorite(id) {
+  const list = favoriteIds();
+  const next = list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+  write(KEYS.favorites, next);
+  return next.includes(id);
 }
