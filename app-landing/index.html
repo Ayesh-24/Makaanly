@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f5b3b" />
+    <title>Makaanly App — Real Estate Marketplace for Pakpattan</title>
+    <meta name="description" content="Download the Makaanly Android app — houses, plots, shops and offices in Pakpattan, listed by verified local agents. Contact on WhatsApp directly." />
+    <link rel="icon" href="assets/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --forest: #0f5b3b; --forest-dark: #083b2a; --ivory: #f7f8f2; --ink: #16362a;
+        --saffron: #e58a0a; --amber: #f2bd5a; --muted: #6c776f; --line: #dfe6de;
+      }
+      body { font-family: "DM Sans", system-ui, sans-serif; background: var(--ivory); color: var(--ink); }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+      .mono { font-family: "DM Mono", monospace; }
+      h1, h2, h3 { font-family: "Manrope", sans-serif; letter-spacing: -0.02em; }
+
+      header { position: sticky; top: 0; z-index: 20; background: rgba(247,248,242,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+      .header-in { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+      .brand img { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; }
+      .brand b { font-family: "Manrope", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; }
+      .brand b span { color: var(--saffron); }
+      .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; padding: 11px 22px; transition: transform .18s ease, background .18s ease; }
+      .btn:hover { transform: translateY(-1px); }
+      .btn-green { background: var(--forest); color: #fff; }
+      .btn-green:hover { background: var(--forest-dark); }
+      .btn-amber { background: var(--amber); color: var(--forest-dark); }
+      .btn-amber:hover { background: #f6c97a; }
+      .btn-ghost { border: 1px solid rgba(255,255,255,.35); color: #fff; }
+      .btn-ghost:hover { background: rgba(255,255,255,.1); }
+
+      .hero { position: relative; overflow: hidden; background: var(--forest-dark); color: #fff; padding: 56px 0 72px; }
+      .hero::before { content: ""; position: absolute; right: -140px; top: -140px; width: 440px; height: 440px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(35,139,90,.55) 0%, rgba(35,139,90,0) 70%); }
+      .hero-grid { position: relative; display: grid; gap: 44px; align-items: center; }
+      @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.15fr .85fr; } }
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px;
+        padding: 6px 14px; font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: .13em; color: rgba(255,255,255,.9); }
+      .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--saffron); display: inline-block; }
+      .hero h1 { margin-top: 20px; font-size: clamp(42px, 7vw, 64px); font-weight: 800; line-height: 1.0; }
+      .hero h1 .amber { color: var(--amber); }
+      .hero p.lead { margin-top: 16px; max-width: 460px; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,.75); }
+      .hero-cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+      .hero-note { margin-top: 14px; font-size: 12.5px; color: rgba(255,255,255,.6); }
+      .phone { width: min(300px, 80vw); margin: 0 auto; border-radius: 36px; border: 10px solid #0a2e21; box-shadow: 0 30px 70px rgba(0,0,0,.45); overflow: hidden; background: #fff; }
+      .phone img { display: block; width: 100%; }
+
+      section { padding: 64px 0; }
+      .sec-eyebrow { font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: .13em; color: #73827a; }
+      h2.sec-title { margin-top: 8px; font-size: clamp(28px, 4.5vw, 38px); font-weight: 800; color: var(--forest-dark); }
+      .sec-sub { margin-top: 10px; max-width: 520px; font-size: 15px; line-height: 1.65; color: var(--muted); }
+
+      .features { margin-top: 36px; display: grid; gap: 14px; }
+      @media (min-width: 700px) { .features { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1000px) { .features { grid-template-columns: repeat(4, 1fr); } }
+      .feature { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px; box-shadow: 0 7px 20px rgba(25,64,42,.05); }
+      .feature .ic { width: 44px; height: 44px; border-radius: 12px; background: #e9f4e9; display: grid; place-items: center; color: var(--forest); }
+      .feature h3 { margin-top: 14px; font-size: 16px; font-weight: 700; color: var(--forest-dark); }
+      .feature p { margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+      .shots { margin-top: 36px; display: flex; gap: 18px; overflow-x: auto; padding: 6px 2px 18px; scroll-snap-type: x mandatory; }
+      .shots .phone { flex: 0 0 auto; width: 240px; border-width: 8px; border-radius: 30px; scroll-snap-align: center; box-shadow: 0 18px 44px rgba(8,59,42,.18); }
+      .shot-cap { text-align: center; margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--forest); }
+      .shot-item { flex: 0 0 auto; }
+
+      .steps { margin-top: 36px; display: grid; gap: 14px; }
+      @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+      .step { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px; }
+      .step .n { font-family: "DM Mono", monospace; font-size: 12px; color: var(--saffron); font-weight: 500; }
+      .step h3 { margin-top: 8px; font-size: 16px; font-weight: 700; color: var(--forest-dark); }
+      .step p { margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+      .cta { background: var(--forest-dark); color: #fff; border-radius: 28px; padding: 44px 28px; text-align: center; position: relative; overflow: hidden; }
+      .cta::before { content: ""; position: absolute; left: -120px; bottom: -160px; width: 380px; height: 380px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(35,139,90,.5) 0%, rgba(35,139,90,0) 70%); }
+      .cta h2 { position: relative; font-size: clamp(28px, 5vw, 40px); font-weight: 800; }
+      .cta h2 .amber { color: var(--amber); }
+      .cta p { position: relative; margin: 12px auto 0; max-width: 440px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.72); }
+      .cta .btn { position: relative; margin-top: 26px; padding: 15px 34px; font-size: 15px; }
+      .cta .small { position: relative; margin-top: 14px; font-size: 12px; color: rgba(255,255,255,.55); }
+
+      footer { border-top: 1px solid var(--line); padding: 28px 0 40px; }
+      .footer-in { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+      footer p { font-size: 13px; color: var(--muted); }
+      footer a { color: var(--forest); font-weight: 600; text-decoration: none; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <a class="brand" href="#">
+          <img src="assets/logo.webp" alt="Makaanly logo" />
+          <b><span>M</span>akaanly</b>
+        </a>
+        <a class="btn btn-green" href="makaanly-app.apk" download>Download App</a>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><i></i> PAKPATTAN'S OWN PROPERTY APP</span>
+          <h1>Apna ghar.<br /><span class="amber">Apna sukoon.</span></h1>
+          <p class="lead">Find homes, plots, shops and offices in Pakpattan — listed by verified local agents, with photos, prices and direct WhatsApp contact. All in one calm app.</p>
+          <div class="hero-cta">
+            <a class="btn btn-amber" href="makaanly-app.apk" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
+              Download Android App
+            </a>
+            <a class="btn btn-ghost" href="https://makaanly.vercel.app" target="_blank" rel="noreferrer">Open Website</a>
+          </div>
+          <p class="hero-note">Free · Android · English &amp; اردو</p>
+        </div>
+        <div class="phone"><img src="assets/shot-home.png" alt="Makaanly app home screen" /></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <span class="sec-eyebrow">WHY MAKAANLY</span>
+        <h2 class="sec-title">Made for the way Pakpattan searches.</h2>
+        <p class="sec-sub">Simple, local and human — every feature is built around trust between buyers, tenants and verified agents.</p>
+        <div class="features">
+          <div class="feature">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 5.5v5c0 4.6 3 7.9 7 9.5 4-1.6 7-4.9 7-9.5v-5Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>
+            <h3>Verified agents only</h3>
+            <p>Only verified local agents can list properties, so every listing comes from a real, trusted person.</p>
+          </div>
+          <div class="feature">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
+            <h3>WhatsApp &amp; call</h3>
+            <p>Talk directly to the agent on WhatsApp or phone — no middleman, no waiting, no hidden fees.</p>
+          </div>
+          <div class="feature">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 17 4.5-4.5 3 3L17 11l2 2.5"/></svg></span>
+            <h3>Photos &amp; full details</h3>
+            <p>See real photos, price, area in Marla/Kanal, bedrooms and bathrooms before you visit.</p>
+          </div>
+          <div class="feature">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <h3>English &amp; اردو</h3>
+            <p>Use the app in English or Urdu, whichever you are comfortable with — switch any time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <span class="sec-eyebrow">INSIDE THE APP</span>
+        <h2 class="sec-title">See it before you install.</h2>
+        <div class="shots">
+          <div class="shot-item"><div class="phone"><img src="assets/shot-home.png" alt="Home screen" /></div><p class="shot-cap">Home</p></div>
+          <div class="shot-item"><div class="phone"><img src="assets/shot-properties.png" alt="Search properties" /></div><p class="shot-cap">Search</p></div>
+          <div class="shot-item"><div class="phone"><img src="assets/shot-detail.png" alt="Property details" /></div><p class="shot-cap">Property details</p></div>
+          <div class="shot-item"><div class="phone"><img src="assets/shot-add.png" alt="List a property" /></div><p class="shot-cap">List property</p></div>
+          <div class="shot-item"><div class="phone"><img src="assets/shot-login.png" alt="Sign in" /></div><p class="shot-cap">Sign in</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <span class="sec-eyebrow">HOW IT WORKS</span>
+        <h2 class="sec-title">Three simple steps.</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="n">01</span>
+            <h3>Download the app</h3>
+            <p>Tap the download button, install the Android app, and open Makaanly on your phone.</p>
+          </div>
+          <div class="step">
+            <span class="n">02</span>
+            <h3>Search your place</h3>
+            <p>Browse houses, plots, shops and offices across Pakpattan — filter by area, price and type.</p>
+          </div>
+          <div class="step">
+            <span class="n">03</span>
+            <h3>Contact the agent</h3>
+            <p>Message or call the verified agent directly on WhatsApp and arrange your visit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="cta">
+          <h2>Your next place<br /><span class="amber">starts here.</span></h2>
+          <p>Download the Makaanly app today and find a place that feels like yours — right here in Pakpattan.</p>
+          <a class="btn btn-amber" href="makaanly-app.apk" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
+            Download Makaanly App
+          </a>
+          <p class="small">Free Android app · Also on the web at makaanly.vercel.app</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap footer-in">
+        <p>© 2026 Makaanly — Real Estate Marketplace for Pakpattan · by Ayesha Madni</p>
+        <a href="https://makaanly.vercel.app" target="_blank" rel="noreferrer">Visit the website →</a>
+      </div>
+    </footer>
+  </body>
+</html>
