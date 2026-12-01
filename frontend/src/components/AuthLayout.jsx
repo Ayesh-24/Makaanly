@@ -1,4 +1,4 @@
-import logo from "../assets/logo.webp";
+import logo from "../assets/logo-badge.webp";
 import { Link } from "react-router-dom";
 import { t } from "../i18n";
 
@@ -11,7 +11,7 @@ export default function AuthLayout({ lang, children }) {
         </Link>
         <Link to="/" className="flex items-center gap-2.5">
           <img src={logo} alt="Makaanly logo" className="h-8 w-8 rounded-lg object-cover" />
-          <span className="font-display text-lg font-extrabold tracking-tight">Makaanly</span>
+          <span className="font-display text-lg font-extrabold tracking-tight"><span className="text-sand-600">Makaan</span>ly</span>
         </Link>
       </div>
 

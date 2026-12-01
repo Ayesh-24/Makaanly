@@ -10,7 +10,7 @@ export default function Footer({ lang }) {
           <span className="flex items-center gap-2">
             <img src={logo} alt="Makaanly logo" className="h-7 w-7 rounded-md object-cover" />
             <span className="font-display text-lg font-extrabold tracking-tight text-brand-800">
-              <span className="text-sand-600">M</span>akaanly
+              <span className="text-sand-600">Makaan</span>ly
             </span>
           </span>
           <p className="mt-2">

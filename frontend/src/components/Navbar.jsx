@@ -29,7 +29,7 @@ export default function Navbar({ lang, onLang }) {
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
           <img src={logo} alt="Makaanly logo" className="h-9 w-9 rounded-lg object-cover" />
           <span className="font-display text-[22px] font-extrabold tracking-tight text-brand-800">
-            <span className="text-sand-600">M</span>akaanly
+            <span className="text-sand-600">Makaan</span>ly
           </span>
         </Link>
 
